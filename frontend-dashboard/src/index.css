@@ -1,0 +1,464 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..900;1,6..12,300..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+:root {
+  /* Paleta Oficial 3 Tentaciones */
+  --brand-chocolate: #6B3A1F;
+  --brand-chocolate-dark: #4A2510;
+  --brand-chocolate-light: #8C4E2B;
+  --brand-crema: #F5E6C8;
+  --brand-crema-bg: #FFFDF7;
+  --brand-rosa: #E8437A;
+  --brand-rosa-light: #FFD6E5;
+  --brand-naranja: #F57C20;
+  --brand-naranja-light: #FFE8CC;
+  --brand-amarillo: #F5C842;
+  --brand-turquesa: #4ABFBF;
+  --brand-turquesa-light: #E0F7F7;
+  --brand-rojo: #D94F38;
+
+  /* Variables Semánticas */
+  --color-bg: var(--brand-crema-bg);
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #FAF4E8;
+  --color-text-main: #3B1F0A;
+  --color-text-muted: #7C5A42;
+  --color-border: #EAD8C3;
+
+  /* Categorías */
+  --cat-postres: var(--brand-rosa);
+  --cat-bebidas: var(--brand-turquesa);
+  --cat-comida: var(--brand-naranja);
+
+  /* Fuentes */
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Nunito Sans', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-text-main);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Tipografía */
+h1, h2, h3, h4, .font-heading {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--brand-chocolate);
+}
+
+/* Layout */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 1.5rem 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1.25rem;
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 0.95rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--brand-chocolate);
+  color: var(--brand-crema-bg);
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-chocolate-dark);
+  box-shadow: 0 4px 12px rgba(107, 58, 31, 0.25);
+}
+
+.btn-secondary {
+  background-color: var(--brand-rosa);
+  color: #FFFFFF;
+}
+
+.btn-secondary:hover {
+  background-color: #D2346B;
+  box-shadow: 0 4px 12px rgba(232, 67, 122, 0.25);
+}
+
+.btn-outline {
+  background-color: transparent;
+  border: 1.5px solid var(--brand-chocolate);
+  color: var(--brand-chocolate);
+}
+
+.btn-outline:hover {
+  background-color: var(--brand-crema);
+}
+
+.btn-sm {
+  padding: 0.375rem 0.75rem;
+  font-size: 0.85rem;
+}
+
+.btn-icon {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border-radius: 50%;
+}
+
+/* Tarjetas */
+.card {
+  background: var(--color-surface);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  padding: 1.25rem;
+  box-shadow: 0 2px 8px rgba(107, 58, 31, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  box-shadow: 0 6px 16px rgba(107, 58, 31, 0.1);
+}
+
+.card-category-postres {
+  border-top: 4px solid var(--cat-postres);
+}
+
+.card-category-bebidas {
+  border-top: 4px solid var(--cat-bebidas);
+}
+
+.card-category-comida {
+  border-top: 4px solid var(--cat-comida);
+}
+
+/* Badges / Chips de Estado */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge-pendiente {
+  background-color: #FEF3C7;
+  color: #92400E;
+}
+
+.badge-en_preparacion {
+  background-color: var(--brand-naranja-light);
+  color: #C2410C;
+}
+
+.badge-listo {
+  background-color: #D1FAE5;
+  color: #065F46;
+}
+
+.badge-entregado {
+  background-color: #E5E7EB;
+  color: #374151;
+}
+
+.badge-cancelado {
+  background-color: #FEE2E2;
+  color: #991B1B;
+}
+
+/* Grids */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+/* Tablas */
+.table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.table th {
+  background-color: var(--brand-crema);
+  color: var(--brand-chocolate);
+  font-family: var(--font-heading);
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  border-bottom: 2px solid var(--color-border);
+}
+
+.table td {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.95rem;
+}
+
+.table tbody tr:hover {
+  background-color: var(--color-surface-hover);
+}
+
+/* Inputs & Form Controls */
+.input {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--color-text-main);
+  transition: border-color 0.2s ease;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--brand-chocolate);
+  box-shadow: 0 0 0 3px rgba(107, 58, 31, 0.15);
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+  color: var(--brand-chocolate);
+}
+
+/* Decoraciones Retro Mexicanas */
+.banner-retro {
+  background: linear-gradient(135deg, var(--brand-chocolate) 0%, var(--brand-chocolate-dark) 100%);
+  color: var(--brand-crema);
+  padding: 2rem;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(107, 58, 31, 0.2);
+}
+
+.banner-retro::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 120px;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(245, 124, 32, 0.15),
+    rgba(245, 124, 32, 0.15) 10px,
+    rgba(232, 67, 122, 0.15) 10px,
+    rgba(232, 67, 122, 0.15) 20px
+  );
+}
+
+/* Modal & Responsividad */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  z-index: 1000;
+  padding: 2rem 1rem;
+  overflow-y: auto;
+}
+
+.modal-content {
+  background: var(--color-surface);
+  border-radius: 16px;
+  border: 2px solid var(--brand-chocolate);
+  width: 92vw;
+  max-width: 900px;
+  height: 88vh;
+  max-height: 720px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-header {
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.modal-body {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modal-footer {
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  background: #FFFFFF;
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+}
+
+/* Navbar Responsivo */
+.navbar-header {
+  background-color: var(--brand-chocolate);
+  color: var(--brand-crema);
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.navbar-nav {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.navbar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollable-tabs {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.scrollable-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Responsividad Móvil Completa */
+@media (max-width: 768px) {
+  .navbar-header {
+    padding: 0.6rem 0.85rem;
+  }
+
+  .navbar-container {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.6rem;
+  }
+
+  .navbar-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+  }
+
+  .main-content {
+    padding: 1rem 0.65rem;
+  }
+
+  .banner-retro {
+    padding: 1.25rem 1rem;
+    border-radius: 12px;
+  }
+
+  .banner-retro h2 {
+    font-size: 1.35rem !important;
+  }
+
+  .banner-retro p {
+    font-size: 0.85rem !important;
+  }
+
+  .btn {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .grid-2, .grid-3, .grid-4 {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
